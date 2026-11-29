@@ -11,9 +11,9 @@ use windows_sys::Win32::UI::Shell::{
     SHGetFileInfoW, SHFILEINFOW, SHGFI_ICON, SHGFI_SMALLICON, SHGFI_USEFILEATTRIBUTES,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    AppendMenuW, CreatePopupMenu, DestroyIcon, DestroyMenu, GetCursorPos, SetForegroundWindow,
-    TrackPopupMenu, HICON, MF_POPUP, MF_SEPARATOR, MF_STRING, TPM_LEFTALIGN, TPM_RETURNCMD,
-    TPM_TOPALIGN,
+    AppendMenuW, CreateIconFromResourceEx, CreatePopupMenu, DestroyIcon, DestroyMenu,
+    GetCursorPos, SetForegroundWindow, TrackPopupMenu, HICON, LR_DEFAULTCOLOR, MF_POPUP,
+    MF_SEPARATOR, MF_STRING, TPM_LEFTALIGN, TPM_RETURNCMD, TPM_TOPALIGN,
 };
 
 use crate::canvas::{Canvas, FontKind, NavIcon, Rect, TextAlign};
@@ -251,13 +251,38 @@ pub struct RustMgrApp {
     hits: Vec<HitZone>,
     last_data_refresh: Instant,
     icon_cache: IconCache,
+    brand_icon: isize,
 }
+
+impl Drop for RustMgrApp {
+    fn drop(&mut self) {
+        if self.brand_icon != 0 {
+            unsafe {
+                DestroyIcon(self.brand_icon as HICON);
+            }
+        }
+    }
+}
+
+const BRAND_ICON_PNG: &[u8] = include_bytes!("../assets/icon-256.png");
 
 impl RustMgrApp {
     pub fn new(initial_tab: ActiveTab) -> Self {
         let mut monitor = SystemMonitor::new();
         std::thread::sleep(Duration::from_millis(120));
         monitor.refresh_metrics();
+
+        let brand_icon = unsafe {
+            CreateIconFromResourceEx(
+                BRAND_ICON_PNG.as_ptr(),
+                BRAND_ICON_PNG.len() as u32,
+                1,
+                0x0003_0000,
+                256,
+                256,
+                LR_DEFAULTCOLOR,
+            ) as isize
+        };
 
         let now = Instant::now();
         Self {
@@ -294,6 +319,7 @@ impl RustMgrApp {
             hits: Vec::with_capacity(256),
             last_data_refresh: now,
             icon_cache: IconCache::new(),
+            brand_icon,
         }
     }
 
@@ -885,22 +911,8 @@ impl RustMgrApp {
     fn render_sidebar(&mut self, c: &mut Canvas, r: Rect, p: &Palette) {
         let ru = self.lang == Lang::Ru;
 
-        // Brand badge
-        let badge = Rect::new(r.x + 14, r.y + 14, 34, 34);
-        c.fill_rounded_rect(badge, 9.0, p.accent);
-        let bcx = badge.x as f32 + 17.0;
-        let bcy = badge.y as f32 + 17.0;
-        let pts = [
-            (bcx - 10.0, bcy + 2.0),
-            (bcx - 4.5, bcy + 2.0),
-            (bcx - 1.5, bcy - 7.5),
-            (bcx + 2.2, bcy + 7.0),
-            (bcx + 5.2, bcy - 1.5),
-            (bcx + 10.0, bcy - 1.5),
-        ];
-        for w in pts.windows(2) {
-            c.draw_line_aa(w[0].0, w[0].1, w[1].0, w[1].1, 2.2, p.white);
-        }
+        // Brand icon (matches application icon)
+        c.draw_hicon(self.brand_icon, r.x + 13, r.y + 13, 36);
 
         c.draw_text(
             Rect::new(r.x + 56, r.y + 13, r.w - 66, 20),
