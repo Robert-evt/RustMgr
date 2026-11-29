@@ -12,17 +12,25 @@ English | [Русский](README.ru.md)
 
 direct Win32 / GDI / DWM APIs · real-time CPU, Memory, Disk, Network & GPU charts · Dark & Light themes · bilingual RU / EN
 
-![Release](https://img.shields.io/github/v/release/Robert-Evt/RustMgr?style=flat&label=Release&color=1f6feb)
-![Downloads](https://img.shields.io/github/downloads/Robert-Evt/RustMgr/total?style=flat&label=Downloads&color=1f6feb)
+![Release](https://img.shields.io/github/v/release/Robert-evt/RustMgr?style=flat&label=Release&color=1f6feb)
+![Downloads](https://img.shields.io/github/downloads/Robert-evt/RustMgr/total?style=flat&label=Downloads&color=1f6feb)
 ![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat)
 ![Rust](https://img.shields.io/badge/Rust-2021-orange?style=flat)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat)
 
 <br/>
 
-[![Download Latest](https://img.shields.io/badge/DOWNLOAD_LATEST-.EXE-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Robert-Evt/RustMgr/releases/latest)
-[![CI Build](https://img.shields.io/github/actions/workflow/status/Robert-Evt/RustMgr/ci.yml?style=for-the-badge&label=CI%20BUILD)](https://github.com/Robert-Evt/RustMgr/actions)
+[![Download Latest](https://img.shields.io/badge/DOWNLOAD_LATEST-.EXE-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Robert-evt/RustMgr/releases/latest)
+[![CI Build](https://img.shields.io/github/actions/workflow/status/Robert-evt/RustMgr/ci.yml?style=for-the-badge&label=CI%20BUILD)](https://github.com/Robert-evt/RustMgr/actions)
 
+</div>
+
+---
+
+## Screenshots
+
+<div align="center">
+  <img src="docs/screenshots/processes.png" alt="RustMgr — Processes view (Dark theme)" width="900" />
 </div>
 
 ---
