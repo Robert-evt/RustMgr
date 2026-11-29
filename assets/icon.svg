@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="488" y1="488" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="411.212" y1="411.212" x2="100.788" y2="100.788" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="Background_Squircle" data-name="Background Squircle" d="M128 24 L384 24 C441.438 24 488 70.562 488 128 L488 384 C488 441.438 441.438 488 384 488 L128 488 C70.562 488 24 441.438 24 384 L24 128 C24 70.562 70.562 24 128 24 Z" fill="url(#linear-gradient-1)" stroke="#334155" stroke-width="6" stroke-miterlimit="10"/>
+    <path id="Subtle_Inner_Frame" data-name="Subtle Inner Frame" d="M144 72 L368 72 C407.765 72 440 104.235 440 144 L440 368 C440 407.765 407.765 440 368 440 L144 440 C104.235 440 72 407.765 72 368 L72 144 C72 104.235 104.235 72 144 72 Z" fill="none" stroke="#38bdf8" stroke-width="2" stroke-miterlimit="10" opacity="0.35"/>
+    <polygon id="Gear_Outer_Teeth_Ring" data-name="Gear Outer Teeth Ring" points="320.291,100.788 346.51,165.49 411.212,191.709 384,256 411.212,320.291 346.51,346.51 320.291,411.212 256,384 191.709,411.212 165.49,346.51 100.788,320.291 128,256 100.788,191.709 165.49,165.49 191.709,100.788 256,128" fill="url(#linear-gradient-2)" stroke="#fdba74" stroke-width="4" stroke-miterlimit="10"/>
+    <circle id="Gear_Inner_Core" data-name="Gear Inner Core" cx="256" cy="256" r="106" fill="#0f172a" stroke="#f97316" stroke-width="4" stroke-miterlimit="10"/>
+    <polyline id="Pulse_Glow" data-name="Pulse Glow" points="96,268 172,268 210,170 256,346 298,206 334,268 416,268" fill="none" stroke="#38bdf8" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+    <polyline id="Pulse_Line" data-name="Pulse Line" points="96,268 172,268 210,170 256,346 298,206 334,268 416,268" fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline id="Pulse_Core_Highlight" data-name="Pulse Core Highlight" points="96,268 172,268 210,170 256,346 298,206 334,268 416,268" fill="none" stroke="#e0f2fe" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  </g>
+</svg>

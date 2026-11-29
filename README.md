@@ -2,6 +2,10 @@
 
 English | [Русский](README.ru.md)
 
+<br/>
+
+<img src="assets/icon.png" width="120" alt="RustMgr logo" />
+
 # RustMgr
 
 **Modern native Windows Task Manager written in Rust with optional `taskmgr.exe` replacement**

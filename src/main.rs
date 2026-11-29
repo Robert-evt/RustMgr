@@ -19,13 +19,14 @@ use windows_sys::Win32::UI::HiDpi::{
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    AdjustWindowRectEx, CreateWindowExW, DefWindowProcW, DispatchMessageW, GetClientRect,
-    GetMessageW, GetWindowLongPtrW, KillTimer, LoadCursorW, PostQuitMessage, RegisterClassExW,
-    SetTimer, SetWindowLongPtrW, SetWindowPos, ShowWindow, TranslateMessage, CS_HREDRAW,
-    CS_VREDRAW, CW_USEDEFAULT, GWLP_USERDATA, HWND_BOTTOM, HWND_NOTOPMOST, HWND_TOPMOST,
-    IDC_ARROW, MSG, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SW_SHOW, SW_SHOWNOACTIVATE, WM_CHAR,
-    WM_DESTROY, WM_ERASEBKGND, WM_KEYDOWN, WM_LBUTTONDOWN, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_PAINT,
-    WM_RBUTTONDOWN, WM_SIZE, WM_TIMER, WNDCLASSEXW, WS_OVERLAPPEDWINDOW,
+    AdjustWindowRectEx, CreateIconFromResourceEx, CreateWindowExW, DefWindowProcW,
+    DispatchMessageW, GetClientRect, GetMessageW, GetWindowLongPtrW, KillTimer, LoadCursorW,
+    PostQuitMessage, RegisterClassExW, SetTimer, SetWindowLongPtrW, SetWindowPos, ShowWindow,
+    TranslateMessage, CS_HREDRAW, CS_VREDRAW, CW_USEDEFAULT, GWLP_USERDATA, HICON, HWND_BOTTOM,
+    HWND_NOTOPMOST, HWND_TOPMOST, IDC_ARROW, LR_DEFAULTCOLOR, MSG, SWP_NOACTIVATE, SWP_NOMOVE,
+    SWP_NOSIZE, SW_SHOW, SW_SHOWNOACTIVATE, WM_CHAR, WM_DESTROY, WM_ERASEBKGND, WM_KEYDOWN,
+    WM_LBUTTONDOWN, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_PAINT, WM_RBUTTONDOWN, WM_SIZE, WM_TIMER,
+    WNDCLASSEXW, WS_OVERLAPPEDWINDOW,
 };
 
 use app::{ActiveTab, PerfSection, TaskmgrCraftApp};
@@ -40,6 +41,23 @@ struct HostState {
     canvas: Canvas,
     screenshot_path: Option<PathBuf>,
     screenshot_frames: u32,
+}
+
+const ICON_PNG_256: &[u8] = include_bytes!("../assets/icon-256.png");
+const ICON_PNG_32: &[u8] = include_bytes!("../assets/icon-32.png");
+
+fn load_embedded_icon(png_bytes: &[u8], size: i32) -> HICON {
+    unsafe {
+        CreateIconFromResourceEx(
+            png_bytes.as_ptr(),
+            png_bytes.len() as u32,
+            1,
+            0x0003_0000,
+            size,
+            size,
+            LR_DEFAULTCOLOR,
+        )
+    }
 }
 
 fn to_wide(s: &str) -> Vec<u16> {
@@ -118,6 +136,8 @@ fn main() {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
 
         let hinstance = GetModuleHandleW(std::ptr::null());
+        let h_icon = load_embedded_icon(ICON_PNG_256, 256);
+        let h_icon_sm = load_embedded_icon(ICON_PNG_32, 32);
         let class_name = to_wide("RustMgrWindowClass");
         let wc = WNDCLASSEXW {
             cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
@@ -126,12 +146,12 @@ fn main() {
             cbClsExtra: 0,
             cbWndExtra: 0,
             hInstance: hinstance,
-            hIcon: std::ptr::null_mut(),
+            hIcon: h_icon,
             hCursor: LoadCursorW(std::ptr::null_mut(), IDC_ARROW),
             hbrBackground: std::ptr::null_mut(),
             lpszMenuName: std::ptr::null(),
             lpszClassName: class_name.as_ptr(),
-            hIconSm: std::ptr::null_mut(),
+            hIconSm: h_icon_sm,
         };
         RegisterClassExW(&wc);
 

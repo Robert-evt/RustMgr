@@ -2,6 +2,10 @@
 
 [English](README.md) | Русский
 
+<br/>
+
+<img src="assets/icon.png" width="120" alt="RustMgr logo" />
+
 # RustMgr
 
 **Современный нативный диспетчер задач Windows на Rust с опциональной заменой `taskmgr.exe`**
