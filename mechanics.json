@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "refresh_interval_high",
+      "group": "refresh",
+      "value": 500,
+      "unit": "ms",
+      "source": "function 0x1400020c0 / 0x140078118"
+    },
+    {
+      "name": "refresh_interval_normal",
+      "group": "refresh",
+      "value": 1000,
+      "unit": "ms",
+      "source": "function 0x1400020c0 / 0x140078118"
+    },
+    {
+      "name": "refresh_interval_low",
+      "group": "refresh",
+      "value": 4000,
+      "unit": "ms",
+      "source": "function 0x1400020c0 / 0x140078118"
+    },
+    {
+      "name": "refresh_paused_sentinel",
+      "group": "refresh",
+      "value": 501,
+      "unit": "id",
+      "source": "function 0x140078dfc"
+    },
+    {
+      "name": "manual_refresh_debounce",
+      "group": "refresh",
+      "value": 100,
+      "unit": "ms",
+      "source": "function 0x1400020c0"
+    },
+    {
+      "name": "chart_history_samples",
+      "group": "performance",
+      "value": 60,
+      "unit": "samples",
+      "source": "function 0x14009616c"
+    },
+    {
+      "name": "process_cpu_display_cap",
+      "group": "processes",
+      "value": 99.0,
+      "unit": "%",
+      "source": "function 0x1400ad798"
+    },
+    {
+      "name": "kill_tree_check_create_time",
+      "group": "processes",
+      "value": true,
+      "source": "function 0x1400877e8"
+    },
+    {
+      "name": "group_child_count_threshold",
+      "group": "processes",
+      "value": 1,
+      "unit": "processes",
+      "source": "function 0x140031248"
+    },
+    {
+      "name": "ctrl_run_new_task_cmd_vk",
+      "group": "actions",
+      "value": 17,
+      "source": "function 0x14007ae34"
+    },
+    {
+      "name": "core_tab_count",
+      "group": "navigation",
+      "value": 7,
+      "unit": "tabs",
+      "source": "function 0x1400020c0"
+    },
+    {
+      "name": "startup_tab_cli_flag",
+      "group": "navigation",
+      "value": "/Startup",
+      "source": "function 0x14002a010"
+    },
+    {
+      "name": "priority_realtime",
+      "group": "processes",
+      "value": 256,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "priority_high",
+      "group": "processes",
+      "value": 128,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "priority_above_normal",
+      "group": "processes",
+      "value": 32768,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "priority_normal",
+      "group": "processes",
+      "value": 32,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "priority_below_normal",
+      "group": "processes",
+      "value": 16384,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "priority_low",
+      "group": "processes",
+      "value": 64,
+      "source": "function 0x140089f7c"
+    },
+    {
+      "name": "heatmap_theme_entries",
+      "group": "ui",
+      "value": 9,
+      "source": "function 0x14001f578"
+    },
+    {
+      "name": "heatmap_high_threshold_percent",
+      "group": "ui",
+      "value": 25.0,
+      "unit": "%",
+      "estimated": true
+    },
+    {
+      "name": "default_window_width",
+      "group": "ui",
+      "value": 1240,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "default_window_height",
+      "group": "ui",
+      "value": 780,
+      "unit": "px",
+      "estimated": true
+    },
+    {
+      "name": "ifeo_registry_path",
+      "group": "integration",
+      "value": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\taskmgr.exe",
+      "estimated": true
+    },
+    {
+      "name": "gpu_memory_unit_shift",
+      "group": "performance",
+      "value": 10,
+      "unit": "bits",
+      "source": "function 0x1400b2ebc"
+    },
+    {
+      "name": "gpu_engine_name_max_chars",
+      "group": "performance",
+      "value": 64,
+      "unit": "chars",
+      "source": "function 0x1400b2774"
+    },
+    {
+      "name": "version_info_description_max_chars",
+      "group": "processes",
+      "value": 260,
+      "unit": "chars",
+      "source": "function 0x14000af60"
+    },
+    {
+      "name": "version_info_fallback_codepage",
+      "group": "processes",
+      "value": "040904B0",
+      "source": "function 0x14000af60"
+    },
+    {
+      "name": "dpi_baseline",
+      "group": "ui",
+      "value": 96,
+      "unit": "dpi",
+      "source": "function 0x140005a10"
+    }
+  ]
+}
