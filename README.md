@@ -1,10 +1,25 @@
+<div align="center">
+
+English | [Русский](README.ru.md)
+
 # RustMgr
 
-[![Build (Windows)](https://github.com/Robert-Evt/RustMgr/actions/workflows/ci.yml/badge.svg)](https://github.com/Robert-Evt/RustMgr/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-2021-orange.svg)](https://www.rust-lang.org/)
+**Modern native Windows Task Manager written in Rust with optional `taskmgr.exe` replacement**
 
-**RustMgr** is a modern, native Windows Task Manager written in Rust using direct Win32/GDI/DWM APIs (`windows-sys`), with zero heavy GUI framework overhead and optional system-wide `taskmgr.exe` replacement via Image File Execution Options (IFEO).
+direct Win32 / GDI / DWM APIs · real-time CPU, Memory, Disk, Network & GPU charts · Dark & Light themes · bilingual RU / EN
+
+![Release](https://img.shields.io/github/v/release/Robert-Evt/RustMgr?style=flat&label=Release&color=1f6feb)
+![Downloads](https://img.shields.io/github/downloads/Robert-Evt/RustMgr/total?style=flat&label=Downloads&color=1f6feb)
+![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat)
+![Rust](https://img.shields.io/badge/Rust-2021-orange?style=flat)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat)
+
+<br/>
+
+[![Download Latest](https://img.shields.io/badge/DOWNLOAD_LATEST-.EXE-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Robert-Evt/RustMgr/releases/latest)
+[![CI Build](https://img.shields.io/github/actions/workflow/status/Robert-Evt/RustMgr/ci.yml?style=for-the-badge&label=CI%20BUILD)](https://github.com/Robert-Evt/RustMgr/actions)
+
+</div>
 
 ---
 
