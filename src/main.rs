@@ -29,7 +29,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WNDCLASSEXW, WS_OVERLAPPEDWINDOW,
 };
 
-use app::{ActiveTab, PerfSection, TaskmgrCraftApp};
+use app::{ActiveTab, PerfSection, RustMgrApp};
 use canvas::Canvas;
 use theme::AppTheme;
 
@@ -37,7 +37,7 @@ const TIMER_UI: usize = 1;
 const DWMWA_USE_IMMERSIVE_DARK_MODE: u32 = 20;
 
 struct HostState {
-    app: TaskmgrCraftApp,
+    app: RustMgrApp,
     canvas: Canvas,
     screenshot_path: Option<PathBuf>,
     screenshot_frames: u32,
@@ -198,7 +198,7 @@ fn main() {
         };
 
         let screenshot_mode = screenshot_path.is_some();
-        let mut app = TaskmgrCraftApp::new(initial_tab);
+        let mut app = RustMgrApp::new(initial_tab);
         app.perf_section = initial_perf;
         app.cpu_per_core_view = initial_cores;
         let host = Box::new(HostState {

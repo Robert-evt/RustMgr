@@ -211,7 +211,7 @@ impl Drop for IconCache {
     }
 }
 
-pub struct TaskmgrCraftApp {
+pub struct RustMgrApp {
     pub monitor: SystemMonitor,
     pub active_tab: ActiveTab,
     pub perf_section: PerfSection,
@@ -253,7 +253,7 @@ pub struct TaskmgrCraftApp {
     icon_cache: IconCache,
 }
 
-impl TaskmgrCraftApp {
+impl RustMgrApp {
     pub fn new(initial_tab: ActiveTab) -> Self {
         let mut monitor = SystemMonitor::new();
         std::thread::sleep(Duration::from_millis(120));

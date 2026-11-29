@@ -23,7 +23,7 @@ Reverse-engineered from `C:\Windows\System32\Taskmgr.exe` (x86_64 PE, SHA-256 `2
   - `4` (`44015`): Users
   - `5` (`44016`): Details
   - `6` (`44017`): Services
-  - Plus TaskmgrCraft adds a dedicated **Replace Taskmgr / Settings** section for IFEO replacement and UI preferences.
+  - Plus RustMgr adds a dedicated **Replace Taskmgr / Settings** section for IFEO replacement and UI preferences.
 
 ## 3. Process CPU Calculation, Tree Termination & Priority Classes
 - **Per-process CPU formula** (`sub_1400A9884` at `0x1400a9884`, called by `WdcProcessMonitor::UpdateProcess` at `0x1400ad798`):
@@ -52,8 +52,8 @@ Reverse-engineered from `C:\Windows\System32\Taskmgr.exe` (x86_64 PE, SHA-256 `2
 - **Service management** (`WdcStartService` at `0x14007cc88`): manages Windows services via Service Control Manager (`OpenSCManagerW` / `StartServiceW` / `ControlService`).
 
 ## 5. Heatmap Styling & Taskmgr Replacement
-- **Heatmap entries** (`WdcMonitor::LoadHeatmapColorsFromTheme` at `0x14001f578`): reads `9` entries from UxTheme class `"TASKMANAGER"`. Exact runtime RGB values could not be captured because launching `Taskmgr.exe` requires UAC elevation (os error 740); TaskmgrCraft uses a modern 4-tier Fluent heatmap palette (marked `estimated` in `mechanics.json`).
-- **Taskmgr replacement (IFEO)**: writes `Debugger = "<path-to-TaskmgrCraft.exe>"` under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\taskmgr.exe` (with automatic UAC elevation helper `--install-ifeo` / `--uninstall-ifeo`), and strips the `taskmgr.exe` argument forwarded by Windows when invoked via IFEO.
+- **Heatmap entries** (`WdcMonitor::LoadHeatmapColorsFromTheme` at `0x14001f578`): reads `9` entries from UxTheme class `"TASKMANAGER"`. Exact runtime RGB values could not be captured because launching `Taskmgr.exe` requires UAC elevation (os error 740); RustMgr uses a modern 4-tier Fluent heatmap palette (marked `estimated` in `mechanics.json`).
+- **Taskmgr replacement (IFEO)**: writes `Debugger = "<path-to-RustMgr.exe>"` under `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\taskmgr.exe` (with automatic UAC elevation helper `--install-ifeo` / `--uninstall-ifeo`), and strips the `taskmgr.exe` argument forwarded by Windows when invoked via IFEO.
 
 ## 6. GPU Monitoring & Memory Aggregation
 - **Adapter enumeration & engine naming** (`WdcGpuMonitor::GetAdapterList` at `0x1400b2774`):
@@ -75,6 +75,6 @@ Reverse-engineered from `C:\Windows\System32\Taskmgr.exe` (x86_64 PE, SHA-256 `2
 
 ## 8. DPI Scaling & Persistent Preferences
 - **DPI scaling baseline** (`PersistentSettings::SetDefaultSizes` at `0x140005a10`):
-  - Uses `96` DPI as the `1.0x` baseline (`MulDiv(size, dpi, 96)`). Original expanded default window dimensions are `680 x 600` at 96 DPI (compact `379 x 372`); TaskmgrCraft scales its modern `1240 x 780` layout and ClearType fonts proportionally via `(dpi / 96.0).max(1.0) * 1.15`.
+  - Uses `96` DPI as the `1.0x` baseline (`MulDiv(size, dpi, 96)`). Original expanded default window dimensions are `680 x 600` at 96 DPI (compact `379 x 372`); RustMgr scales its modern `1240 x 780` layout and ClearType fonts proportionally via `(dpi / 96.0).max(1.0) * 1.15`.
 - **Persistent user preferences**:
-  - TaskmgrCraft persists `DefaultLanguage` (`"ru"` / `"en"`) in `HKCU\SOFTWARE\TaskmgrCraft` so the chosen default language is restored on every launch.
+  - RustMgr persists `DefaultLanguage` (`"ru"` / `"en"`) in `HKCU\SOFTWARE\RustMgr` so the chosen default language is restored on every launch.
