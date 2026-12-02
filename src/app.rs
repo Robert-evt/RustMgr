@@ -957,8 +957,7 @@ impl RustMgrApp {
             let hovered = !self.show_run_modal && item_r.contains(self.mouse_x, self.mouse_y);
 
             if selected {
-                c.fill_rounded_rect(item_r, 8.0, p.accent_soft);
-                c.fill_rounded_rect(Rect::new(item_r.x + 2, item_r.y + 8, 3, item_r.h - 16), 1.5, p.accent);
+                c.card(item_r, 8.0, p.accent_soft, p.accent.with_alpha(96));
             } else if hovered {
                 c.fill_rounded_rect(item_r, 8.0, p.bg_card_hover);
             }
@@ -979,7 +978,7 @@ impl RustMgrApp {
 
         // Bottom live status card
         let foot = Rect::new(r.x + 12, r.bottom() - 108, r.w - 24, 96);
-        c.card(foot, 10.0, p.bg_card, p.border_subtle);
+        c.card(foot, 8.0, p.bg_card, p.border_subtle);
 
         let (dot_col, ifeo_lbl) = match &self.ifeo_status {
             IfeoStatus::ActiveThisApp(_) => (
@@ -1534,7 +1533,7 @@ impl RustMgrApp {
 
         // Table Card
         let table_r = Rect::new(area.x, tb_y + tb_h + 10, area.w, (area.bottom() - (tb_y + tb_h + 10)).max(150));
-        c.card(table_r, 10.0, p.bg_card, p.border);
+        c.card(table_r, 8.0, p.bg_card, p.border);
 
         let hdr_h = 32;
         let row_h = 30;
@@ -1582,7 +1581,7 @@ impl RustMgrApp {
         c.fill_rect(Rect::new(table_r.x + 1, table_r.y + hdr_h + 2, table_r.w - 2, 1), p.border_subtle);
 
         // Scrollable rows
-        let body_r = Rect::new(table_r.x + 2, table_r.y + hdr_h + 4, table_r.w - 4, (table_r.h - hdr_h - 8).max(40));
+        let body_r = Rect::new(table_r.x + 2, table_r.y + hdr_h + 4, table_r.w - 4, (table_r.h - hdr_h - 10).max(40));
         let total_h = (display_rows.len() as i32) * row_h;
         self.max_scroll_y = (total_h - body_r.h).max(0);
         self.scroll_y = self.scroll_y.clamp(0, self.max_scroll_y);
@@ -3006,19 +3005,16 @@ fn draw_kpi_card(
     col: Color,
     p: &Palette,
 ) {
-    c.card(r, 10.0, p.bg_card, p.border);
+    c.card(r, 8.0, p.bg_card, p.border);
     c.draw_text(Rect::new(r.x + 12, r.y + 8, r.w - 94, 16), title, FontKind::Regular11, p.text_secondary, TextAlign::Left);
     c.draw_text(Rect::new(r.x + 12, r.y + 26, r.w - 94, 28), big, FontKind::Bold22, col, TextAlign::Left);
     c.draw_text(Rect::new(r.x + 12, r.y + 58, r.w - 24, 18), sub, FontKind::Regular11, p.text_muted, TextAlign::Left);
-    c.draw_area_chart(
+    c.draw_sparkline(
         Rect::new(r.right() - 82, r.y + 12, 70, 40),
         samples,
-        None,
         max_val,
         col,
         p,
-        None,
-        false,
     );
 }
 
@@ -3031,7 +3027,7 @@ fn draw_metric_cards(c: &mut Canvas, area: Rect, items: &[(&str, String)], p: &P
         let col = (idx as i32) % cols;
         let row = (idx as i32) / cols;
         let mr = Rect::new(area.x + col * (cw + gap), area.y + row * (ch + gap), cw, ch);
-        c.card(mr, 9.0, p.bg_card, p.border_subtle);
+        c.card(mr, 8.0, p.bg_card, p.border_subtle);
         c.draw_text(Rect::new(mr.x + 12, mr.y + 10, mr.w - 24, 16), lbl, FontKind::Regular11, p.text_muted, TextAlign::Left);
         c.draw_text(Rect::new(mr.x + 12, mr.y + 30, mr.w - 24, 24), val, FontKind::Bold15, p.text_primary, TextAlign::Left);
     }

@@ -495,6 +495,26 @@ impl Canvas {
         }
     }
 
+    pub fn draw_sparkline(
+        &mut self,
+        rect: Rect,
+        samples: &[f32],
+        max_val: f32,
+        line_color: Color,
+        palette: &Palette,
+    ) {
+        self.fill_rounded_rect(rect, 6.0, palette.chart_bg);
+        let inner = rect.inset(2, 3);
+        if inner.w <= 4 || inner.h <= 4 {
+            return;
+        }
+        let prev_clip = self.clip;
+        self.set_clip(inner);
+        let safe_max = max_val.max(0.001);
+        self.draw_chart_series(inner, samples, safe_max, line_color, 58, 1.8);
+        self.clip = prev_clip;
+    }
+
     #[allow(clippy::too_many_arguments)]
     pub fn draw_area_chart(
         &mut self,
