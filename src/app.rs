@@ -1138,9 +1138,9 @@ impl RustMgrApp {
     fn render_processes_tab(&mut self, c: &mut Canvas, area: Rect, p: &Palette) {
         let ru = self.lang == Lang::Ru;
 
-        // 4 KPI Cards
+        // 4 Summary Cards
         let gap = 12;
-        let kpi_h = 84;
+        let kpi_h = 70;
         let card_w = ((area.w - gap * 3) / 4).max(160);
 
         let cpu_vals: Vec<f32> = self.monitor.cpu_history.iter().copied().collect();
@@ -1243,19 +1243,24 @@ impl RustMgrApp {
             p,
         );
 
-        // Toolbar row
-        let tb_y = area.y + kpi_h + 12;
-        let tb_h = 32;
+        // Toolbar row (segmented filter control)
+        let tb_y = area.y + kpi_h + 10;
+        let tb_h = 30;
         let mut fx = area.x;
-        for (f, lbl, bw) in [
-            (ProcFilter::All, self.lang.pick("Все процессы", "All"), 126),
-            (ProcFilter::Apps, self.lang.pick("Приложения", "Apps"), 118),
+        let segs = [
+            (ProcFilter::All, self.lang.pick("Все процессы", "All"), 118),
+            (ProcFilter::Apps, self.lang.pick("Приложения", "Apps"), 110),
             (ProcFilter::Background, self.lang.pick("Фоновые", "Background"), 98),
-        ] {
-            let fr = Rect::new(fx, tb_y, bw, tb_h);
-            self.draw_button(c, fr, lbl, self.proc_filter == f, false, p, HitAction::SetProcFilter(f));
-            fx += bw + 8;
+        ];
+        let seg_total_w: i32 = segs.iter().map(|(_, _, w)| *w).sum::<i32>() + 6;
+        c.card(Rect::new(fx, tb_y, seg_total_w, tb_h), 7.0, p.bg_sidebar, p.border_subtle);
+        fx += 3;
+        for (f, lbl, bw) in segs {
+            let fr = Rect::new(fx, tb_y + 3, bw, tb_h - 6);
+            self.draw_segment_button(c, fr, lbl, self.proc_filter == f, p, HitAction::SetProcFilter(f));
+            fx += bw;
         }
+        fx += 6;
 
         c.draw_text(
             Rect::new(fx + 6, tb_y, 170, tb_h),
@@ -2557,13 +2562,17 @@ impl RustMgrApp {
 
     fn render_services_tab(&mut self, c: &mut Canvas, area: Rect, p: &Palette) {
         let mut fx = area.x;
-        for (f, lbl, bw) in [
+        let segs = [
             (ServiceFilter::All, self.lang.pick("Все службы", "All"), 96),
             (ServiceFilter::Running, self.lang.pick("Выполняется", "Running"), 108),
             (ServiceFilter::Stopped, self.lang.pick("Остановлено", "Stopped"), 108),
-        ] {
-            self.draw_button(c, Rect::new(fx, area.y, bw, 30), lbl, self.service_filter == f, false, p, HitAction::SetServiceFilter(f));
-            fx += bw + 8;
+        ];
+        let seg_total_w: i32 = segs.iter().map(|(_, _, w)| *w).sum::<i32>() + 6;
+        c.card(Rect::new(fx, area.y, seg_total_w, 30), 7.0, p.bg_sidebar, p.border_subtle);
+        fx += 3;
+        for (f, lbl, bw) in segs {
+            self.draw_segment_button(c, Rect::new(fx, area.y + 3, bw, 24), lbl, self.service_filter == f, p, HitAction::SetServiceFilter(f));
+            fx += bw;
         }
 
         let mut ax = area.right();
@@ -2971,6 +2980,31 @@ impl RustMgrApp {
         c.draw_text(r.inset(6, 0), label, FontKind::Semi12, txt_col, TextAlign::Center);
         self.add_hit(r, action);
     }
+
+    fn draw_segment_button(
+        &mut self,
+        c: &mut Canvas,
+        r: Rect,
+        label: &str,
+        active: bool,
+        p: &Palette,
+        action: HitAction,
+    ) {
+        let hov = r.contains(self.mouse_x, self.mouse_y);
+        if active {
+            c.card(r, 5.0, p.bg_card, p.border);
+        } else if hov {
+            c.fill_rounded_rect(r, 5.0, p.bg_card_hover);
+        }
+        c.draw_text(
+            r.inset(6, 0),
+            label,
+            if active { FontKind::Semi12 } else { FontKind::Regular12 },
+            if active { p.text_primary } else { p.text_secondary },
+            TextAlign::Center,
+        );
+        self.add_hit(r, action);
+    }
 }
 
 fn draw_mini_bar(c: &mut Canvas, r: Rect, label: &str, pct: f32, col: Color, p: &Palette) {
@@ -3005,12 +3039,12 @@ fn draw_kpi_card(
     col: Color,
     p: &Palette,
 ) {
-    c.card(r, 8.0, p.bg_card, p.border);
-    c.draw_text(Rect::new(r.x + 12, r.y + 8, r.w - 94, 16), title, FontKind::Regular11, p.text_secondary, TextAlign::Left);
-    c.draw_text(Rect::new(r.x + 12, r.y + 26, r.w - 94, 28), big, FontKind::Bold22, col, TextAlign::Left);
-    c.draw_text(Rect::new(r.x + 12, r.y + 58, r.w - 24, 18), sub, FontKind::Regular11, p.text_muted, TextAlign::Left);
+    c.card(r, 8.0, p.bg_card, p.border_subtle);
+    c.draw_text(Rect::new(r.x + 12, r.y + 7, r.w - 92, 15), title, FontKind::Regular11, p.text_secondary, TextAlign::Left);
+    c.draw_text(Rect::new(r.x + 12, r.y + 23, r.w - 92, 24), big, FontKind::Bold18, p.text_primary, TextAlign::Left);
+    c.draw_text(Rect::new(r.x + 12, r.y + 47, r.w - 24, 16), sub, FontKind::Regular11, p.text_muted, TextAlign::Left);
     c.draw_sparkline(
-        Rect::new(r.right() - 82, r.y + 12, 70, 40),
+        Rect::new(r.right() - 80, r.y + 10, 68, 34),
         samples,
         max_val,
         col,

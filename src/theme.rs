@@ -72,62 +72,62 @@ impl AppTheme {
     pub fn palette(self) -> Palette {
         match self {
             AppTheme::Dark => Palette {
-                bg_canvas: Color::rgb(15, 18, 24),
-                bg_sidebar: Color::rgb(20, 24, 32),
-                bg_card: Color::rgb(26, 31, 41),
-                bg_card_hover: Color::rgb(35, 41, 54),
-                bg_row_alt: Color::rgb(21, 25, 34),
-                bg_selected: Color::rgba(56, 130, 246, 68),
-                border: Color::rgb(46, 54, 70),
-                border_subtle: Color::rgb(34, 40, 52),
-                text_primary: Color::rgb(238, 242, 250),
-                text_secondary: Color::rgb(164, 176, 198),
-                text_muted: Color::rgb(142, 154, 178),
-                accent: Color::rgb(59, 130, 246),
-                accent_hover: Color::rgb(82, 149, 255),
-                accent_soft: Color::rgba(59, 130, 246, 42),
-                cpu_color: Color::rgb(56, 189, 248),
-                mem_color: Color::rgb(245, 180, 65),
-                disk_color: Color::rgb(52, 211, 153),
-                net_color: Color::rgb(251, 146, 60),
-                gpu_color: Color::rgb(248, 113, 113),
-                danger: Color::rgb(239, 68, 68),
-                danger_soft: Color::rgba(239, 68, 68, 42),
-                success: Color::rgb(34, 197, 94),
-                success_soft: Color::rgba(34, 197, 94, 36),
-                warning: Color::rgb(245, 158, 11),
-                chart_bg: Color::rgb(18, 22, 30),
-                chart_grid: Color::rgba(148, 163, 184, 28),
-                input_bg: Color::rgb(20, 24, 33),
+                bg_canvas: Color::rgb(22, 24, 29),
+                bg_sidebar: Color::rgb(27, 29, 35),
+                bg_card: Color::rgb(33, 36, 43),
+                bg_card_hover: Color::rgb(42, 46, 55),
+                bg_row_alt: Color::rgb(28, 31, 37),
+                bg_selected: Color::rgba(76, 138, 226, 48),
+                border: Color::rgb(52, 56, 66),
+                border_subtle: Color::rgb(41, 45, 54),
+                text_primary: Color::rgb(236, 239, 244),
+                text_secondary: Color::rgb(168, 176, 190),
+                text_muted: Color::rgb(138, 146, 162),
+                accent: Color::rgb(76, 138, 226),
+                accent_hover: Color::rgb(96, 154, 236),
+                accent_soft: Color::rgba(76, 138, 226, 32),
+                cpu_color: Color::rgb(88, 156, 236),
+                mem_color: Color::rgb(116, 168, 228),
+                disk_color: Color::rgb(92, 172, 184),
+                net_color: Color::rgb(132, 158, 206),
+                gpu_color: Color::rgb(104, 178, 214),
+                danger: Color::rgb(220, 82, 82),
+                danger_soft: Color::rgba(220, 82, 82, 36),
+                success: Color::rgb(74, 182, 120),
+                success_soft: Color::rgba(74, 182, 120, 30),
+                warning: Color::rgb(218, 158, 56),
+                chart_bg: Color::rgb(25, 28, 34),
+                chart_grid: Color::rgba(148, 158, 176, 22),
+                input_bg: Color::rgb(26, 29, 35),
                 white: Color::rgb(255, 255, 255),
             },
             AppTheme::Light => Palette {
-                bg_canvas: Color::rgb(243, 246, 251),
-                bg_sidebar: Color::rgb(234, 239, 248),
+                bg_canvas: Color::rgb(245, 246, 248),
+                bg_sidebar: Color::rgb(236, 239, 244),
                 bg_card: Color::rgb(255, 255, 255),
-                bg_card_hover: Color::rgb(241, 245, 252),
-                bg_row_alt: Color::rgb(248, 250, 253),
-                bg_selected: Color::rgba(37, 99, 235, 36),
-                border: Color::rgb(212, 221, 235),
-                border_subtle: Color::rgb(230, 236, 245),
-                text_primary: Color::rgb(20, 26, 38),
-                text_secondary: Color::rgb(82, 95, 118),
-                text_muted: Color::rgb(92, 105, 128),
-                accent: Color::rgb(37, 99, 235),
-                accent_hover: Color::rgb(29, 78, 216),
-                accent_soft: Color::rgba(37, 99, 235, 28),
-                cpu_color: Color::rgb(14, 116, 204),
-                mem_color: Color::rgb(180, 115, 10),
-                disk_color: Color::rgb(5, 150, 105),
-                net_color: Color::rgb(217, 119, 6),
-                gpu_color: Color::rgb(212, 56, 56),
-                danger: Color::rgb(220, 38, 38),
-                danger_soft: Color::rgba(220, 38, 38, 28),
-                success: Color::rgb(22, 163, 74),
-                success_soft: Color::rgba(22, 163, 74, 28),
-                warning: Color::rgb(217, 119, 6),
-                chart_bg: Color::rgb(248, 251, 255),
-                chart_grid: Color::rgba(100, 116, 139, 34),
+                bg_card_hover: Color::rgb(242, 244, 248),
+                bg_row_alt: Color::rgb(249, 250, 252),
+                bg_selected: Color::rgba(47, 108, 204, 30),
+                border: Color::rgb(214, 219, 228),
+                border_subtle: Color::rgb(229, 233, 240),
+                text_primary: Color::rgb(24, 27, 34),
+                text_secondary: Color::rgb(84, 92, 108),
+                text_muted: Color::rgb(98, 107, 124),
+                accent: Color::rgb(47, 108, 204),
+                accent_hover: Color::rgb(37, 92, 184),
+                accent_soft: Color::rgba(47, 108, 204, 24),
+                cpu_color: Color::rgb(47, 108, 204),
+                mem_color: Color::rgb(68, 122, 196),
+                disk_color: Color::rgb(42, 132, 146),
+                net_color: Color::rgb(88, 114, 168),
+                gpu_color: Color::rgb(52, 128, 178),
+                danger: Color::rgb(204, 56, 56),
+                danger_soft: Color::rgba(204, 56, 56, 24),
+                success: Color::rgb(36, 148, 86),
+                success_soft: Color::rgba(36, 148, 86, 24),
+                warning: Color::rgb(196, 132, 28),
+                chart_bg: Color::rgb(248, 250, 252),
+                chart_grid: Color::rgba(100, 112, 132, 26),
                 input_bg: Color::rgb(255, 255, 255),
                 white: Color::rgb(255, 255, 255),
             },
@@ -135,18 +135,18 @@ impl AppTheme {
     }
 
     pub fn heatmap_color(self, percent: f32) -> Option<Color> {
-        if percent < 1.5 {
+        if percent < 4.0 {
             return None;
         }
         let dark = self == AppTheme::Dark;
         if percent >= 50.0 {
-            Some(Color::rgba(239, 68, 68, if dark { 76 } else { 54 }))
+            Some(Color::rgba(220, 82, 82, if dark { 54 } else { 40 }))
         } else if percent >= 25.0 {
-            Some(Color::rgba(249, 115, 22, if dark { 64 } else { 46 }))
-        } else if percent >= 8.0 {
-            Some(Color::rgba(245, 158, 11, if dark { 46 } else { 34 }))
+            Some(Color::rgba(218, 140, 56, if dark { 42 } else { 32 }))
+        } else if percent >= 10.0 {
+            Some(Color::rgba(218, 165, 64, if dark { 28 } else { 22 }))
         } else {
-            Some(Color::rgba(234, 179, 8, if dark { 26 } else { 22 }))
+            Some(Color::rgba(148, 163, 184, if dark { 18 } else { 16 }))
         }
     }
 }

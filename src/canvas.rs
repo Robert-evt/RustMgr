@@ -501,17 +501,16 @@ impl Canvas {
         samples: &[f32],
         max_val: f32,
         line_color: Color,
-        palette: &Palette,
+        _palette: &Palette,
     ) {
-        self.fill_rounded_rect(rect, 6.0, palette.chart_bg);
-        let inner = rect.inset(2, 3);
+        let inner = rect.inset(2, 2);
         if inner.w <= 4 || inner.h <= 4 {
             return;
         }
         let prev_clip = self.clip;
         self.set_clip(inner);
         let safe_max = max_val.max(0.001);
-        self.draw_chart_series(inner, samples, safe_max, line_color, 58, 1.8);
+        self.draw_chart_series(inner, samples, safe_max, line_color, 36, 1.6);
         self.clip = prev_clip;
     }
 
